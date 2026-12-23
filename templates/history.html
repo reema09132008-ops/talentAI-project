@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume History - TalentAI</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #243b64;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #243b64;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f1f4fa;
+        }
+
+        .button {
+            display: inline-block;
+            background: #243b64;
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .empty {
+            text-align: center;
+            color: #777;
+            padding: 25px;
+        }
+
+        .back {
+            margin-top: 25px;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>TalentAI Resume History</h1>
+    <form method="GET" action="{{ url_for('history') }}">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search by candidate name, email or skill..."
+        value="{{ search }}"
+    >
+
+    <button type="submit">Search</button>
+
+    <a href="{{ url_for('history') }}">Clear</a>
+
+</form>
+<form method="GET" action="{{ url_for('history') }}">
+
+    <label>Sort by upload date:</label>
+
+   <select name="sort">
+    <option value="newest"
+        {% if sort == 'newest' %}selected{% endif %}>
+        Newest First
+    </option>
+
+    <option value="oldest"
+        {% if sort == 'oldest' %}selected{% endif %}>
+        Oldest First
+    </option>
+</select>
+
+    <button type="submit">Apply Sort</button>
+
+</form>
+
+    {% if resumes %}
+
+    <table>
+        <tr>
+            <th>Candidate Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Upload Date</th>
+            <th>Action</th>
+        </tr>
+
+       {% for resume in resumes %}
+<tr>
+    <td>{{ resume["candidate_name"] }}</td>
+    <td>{{ resume["email"] }}</td>
+    <td>{{ resume["phone"] }}</td>
+    <td>{{ resume["created_at"] }}</td>
+    <td>
+        <a href="{{ url_for('resume_details', resume_id=resume['id']) }}">
+            View Details
+        </a>
+<form method="POST"
+      action="{{ url_for('delete_resume_route', resume_id=resume['id']) }}"
+      onsubmit="return confirm('Are you sure you want to delete this resume?');">
+
+    <button type="submit">Delete Resume</button>
+
+</form>        
+    </td>
+</tr>
+{% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <div class="empty">
+        <h3>No resumes uploaded yet.</h3>
+        <p>Upload a resume to see it here.</p>
+    </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}" class="button back">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

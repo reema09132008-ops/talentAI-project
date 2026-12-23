@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login | TalentAI</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f5ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 35px;
+            width: 320px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #cbd5e1;
+        }
+
+        h2 {
+            color: #2563eb;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Welcome Back</h2>
+
+    <form method="POST" action="/login">
+
+        <input type="email"
+               name="email"
+               placeholder="Email Address"
+               required>
+         <input type="password"
+       id="password"
+       name="password"
+       placeholder="Password"
+       required>
+
+<label>
+    <input type="checkbox" id="showPassword"
+           onclick="togglePassword()"
+           style="width: auto;">
+    Show Password
+</label>
+
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p>Don't have an account?
+        <a href="/register">Register</a>
+    </p>
+
+</div>
+
+<script>
+function togglePassword() {
+    const password = document.getElementById("password");
+    const checkbox = document.getElementById("showPassword");
+
+    password.type = checkbox.checked ? "text" : "password";
+}
+</script>
+</body>
+</html>

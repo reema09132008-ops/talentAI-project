@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TalentAI - Admin Resumes</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #1e293b;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 14px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>TalentAI - Admin Resume Management</h1>
+
+    <h3>Total Resumes: {{ resumes|length }}</h3>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Candidate Name</th>
+            <th>Email</th>
+            <th>Filename</th>
+            <th>Upload Date</th>
+        </tr>
+
+        {% for resume in resumes %}
+        <tr>
+            <td>{{ resume[0] }}</td>
+            <td>{{ resume[1] }}</td>
+            <td>{{ resume[2] }}</td>
+            <td>{{ resume[3] }}</td>
+            <td>{{ resume[4] }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <br>
+    <a href="/admin">Back to Admin Dashboard</a>
+
+</body>
+</html>

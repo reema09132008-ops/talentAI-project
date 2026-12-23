@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Resume | TalentAI</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f5ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 35px;
+            width: 380px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #cbd5e1;
+            text-align: center;
+        }
+
+        h2 {
+            color: #2563eb;
+        }
+
+        input {
+            margin: 20px 0;
+            width: 100%;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Upload Your Resume</h2>
+
+    <p>Upload your PDF, DOCX or TXT resume.</p>
+    <p>Maximum file size: 10 MB</p>
+
+    <form method="POST"
+          action="/upload"
+          enctype="multipart/form-data">
+
+        <input type="file"
+               name="resume"
+               accept=".pdf,.docx,.txt"
+               required>
+
+        <button type="submit">Upload Resume</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

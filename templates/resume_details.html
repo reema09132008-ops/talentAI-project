@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Details - TalentAI</title>
+</head>
+<body>
+
+    <h1>Resume Details</h1>
+
+    <h2>Candidate Information</h2>
+    <p><strong>Name:</strong> {{ resume["candidate_name"] }}</p>
+    <p><strong>Email:</strong> {{ resume["email"] }}</p>
+    <p><strong>Phone:</strong> {{ resume["phone"] }}</p>
+    <p><strong>Uploaded:</strong> {{ resume["created_at"] }}</p>
+
+    <h2>Extracted Skills</h2>
+    {% for skill in resume["skills_list"] %}
+        <span>{{ skill }}</span><br>
+    {% else %}
+        <p>No skills found.</p>
+    {% endfor %}
+
+    <h2>Resume Scores</h2>
+    <p>Impact: {{ resume["impact_score"] }}</p>
+    <p>Brevity: {{ resume["brevity_score"] }}</p>
+    <p>Style: {{ resume["style_score"] }}</p>
+    <p>Soft Skills: {{ resume["soft_skills_score"] }}</p>
+    <a href="{{ url_for('download_resume_pdf', resume_id=resume['id']) }}"
+   class="download-btn">
+    Download Resume Analysis PDF
+</a>
+    <br>
+    <a href="{{ url_for('history') }}">Back to Resume History</a>
+
+</body>
+</html>
