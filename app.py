@@ -27,7 +27,7 @@ from scoring import calculate_scores
 
 app = Flask(__name__)
 
-app.config["SECRET_KEY"] = "change-this-local-development-key"
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "temporary-local-key")
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 app.config["UPLOAD_FOLDER"] = "uploads"
 
