@@ -94,23 +94,6 @@ def login():
         password = request.form.get("password", "")
 
         user = authenticate_user(email, password)
-
-    
-
-        flash("Invalid email or password.", "error")
-
-    return render_template("login.html")
-
-
-@app.route("/dashboard")
-def dashboard():
-    if "user_id" not in session:
-        return redirect(url_for("login"))
-
-    return render_template(
-        "dashboard.html",
-        name=session["user_name"]
-    )
     if user:
        admin_email = os.environ.get(
             "ADMIN_EMAIL", ""
@@ -136,8 +119,23 @@ def dashboard():
         session["role"] = role
 
         return redirect(url_for("dashboard"))
+    
+
+        flash("Invalid email or password.", "error")
+
+    return render_template("login.html")
 
 
+@app.route("/dashboard")
+def dashboard():
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    return render_template(
+        "dashboard.html",
+        name=session["user_name"]
+    )
+    
 @app.route("/logout")
 def logout():
     session.clear()
