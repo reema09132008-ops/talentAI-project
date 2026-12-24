@@ -95,12 +95,31 @@ def login():
 
         user = authenticate_user(email, password)
 
-        if user:
-            session["user_id"] = user["id"]
-            session["user_name"] = user["name"]
-            session["role"] = user["role"]
+    if user:
+       admin_email = os.environ.get(
+            "ADMIN_EMAIL", ""
+       ).strip().lower()
 
-            return redirect(url_for("dashboard"))
+       if user["email"].strip().lower() == admin_email and admin_email:
+          conn = get_db_connection()
+
+          conn.execute(
+            "UPDATE users SET role = 'admin' WHERE id = ?",
+            (user["id"],)
+          )
+
+          conn.commit()
+          conn.close()
+
+          role = "admin"
+        else:
+          role = user["role"]
+
+        session["user_id"] = user["id"]
+        session["user_name"] = user["name"]
+        session["role"] = role
+
+        return redirect(url_for("dashboard"))
 
         flash("Invalid email or password.", "error")
 
