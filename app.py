@@ -110,7 +110,7 @@ def login():
 
           conn.commit()
           conn.close()
-
+          
           role = "admin"
         else:
           role = user["role"]
