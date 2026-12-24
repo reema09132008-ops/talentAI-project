@@ -57,7 +57,9 @@ def register():
         name = request.form.get("name", "")
         email = request.form.get("email", "")
         password = request.form.get("password", "")
-
+        if len(password) < 8:
+    flash("Password must contain at least 8 characters.", "error")
+    return redirect(url_for("register"))
         success, message = register_user(name, email, password)
 
         if success:
