@@ -90,36 +90,38 @@ def register():
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
-        email = request.form.get("email", "")
+        email = request.form.get("email", "").strip()
         password = request.form.get("password", "")
 
         user = authenticate_user(email, password)
-    if user:
-       admin_email = os.environ.get(
-            "ADMIN_EMAIL", ""
-       ).strip().lower()
 
-       if user["email"].strip().lower() == admin_email and admin_email:
-          conn = get_db_connection()
+        if user:
+            admin_email = os.environ.get(
+                "ADMIN_EMAIL", ""
+            ).strip().lower()
 
-          conn.execute(
-            "UPDATE users SET role = 'admin' WHERE id = ?",
-            (user["id"],)
-          )
+            if (
+                admin_email
+                and user["email"].strip().lower() == admin_email
+            ):
+                conn = get_db_connection()
+                try:
+                    conn.execute(
+                        "UPDATE users SET role = 'admin' WHERE id = ?",
+                        (user["id"],)
+                    )
+                    conn.commit()
+                    role = "admin"
+                finally:
+                    conn.close()
+            else:
+                role = user["role"]
 
-          conn.commit()
-          conn.close()
-          
-          role = "admin"
-        else:
-          role = user["role"]
+            session["user_id"] = user["id"]
+            session["user_name"] = user["name"]
+            session["role"] = role
 
-        session["user_id"] = user["id"]
-        session["user_name"] = user["name"]
-        session["role"] = role
-
-        return redirect(url_for("dashboard"))
-    
+            return redirect(url_for("dashboard"))
 
         flash("Invalid email or password.", "error")
 
