@@ -1,42 +1,153 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>TalentAI Admin Dashboard</title>
+
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
             background: #f1f5f9;
+            margin: 0;
             padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
         }
 
         h1 {
             color: #1e293b;
+            margin: 0;
         }
 
+        .subtitle {
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        /* ADMIN LOGOUT BUTTON */
+        .admin-logout {
+            background: #dc2626;
+            color: white;
+            padding: 11px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .admin-logout:hover {
+            background: #991b1b;
+        }
+
+        /* DASHBOARD CARDS */
         .cards {
-            display: flex;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 20px;
-            flex-wrap: wrap;
         }
 
         .card {
             background: white;
             padding: 25px;
             border-radius: 12px;
-            width: 200px;
-            box-shadow: 0 2px 8px #ccc;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .card h3 {
+            color: #475569;
+            font-size: 16px;
+            margin-top: 0;
         }
 
         .card h2 {
             color: #2563eb;
+            font-size: 32px;
+            margin-bottom: 0;
+        }
+
+        /* ADMIN NAVIGATION */
+        .section-title {
+            color: #1e293b;
+            margin-top: 40px;
+            margin-bottom: 15px;
+        }
+
+        .admin-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .admin-link {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .admin-link:hover {
+            background: #1d4ed8;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 600px) {
+            body {
+                padding: 18px;
+            }
+
+            .header {
+                align-items: flex-start;
+            }
+
+            .admin-logout {
+                width: 100%;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <h1>TalentAI Admin Dashboard</h1>
+<div class="container">
 
+    <!-- HEADER -->
+    <div class="header">
+        <div>
+            <h1>TalentAI Admin Dashboard</h1>
+            <p class="subtitle">Manage users and resume analyses.</p>
+        </div>
+
+        <!-- POST ADMIN LOGOUT FORM -->
+        <form action="{{ url_for('admin_logout') }}" method="POST">
+            <button type="submit" class="admin-logout">
+                Admin Logout
+            </button>
+        </form>
+    </div>
+
+    <!-- DASHBOARD STATISTICS -->
     <div class="cards">
 
         <div class="card">
@@ -55,6 +166,23 @@
         </div>
 
     </div>
+
+    <!-- ADMIN MANAGEMENT LINKS -->
+    <h2 class="section-title">Admin Management</h2>
+
+    <div class="admin-links">
+
+        <a href="{{ url_for('admin_users') }}" class="admin-link">
+            View All Users
+        </a>
+
+        <a href="{{ url_for('admin_resumes') }}" class="admin-link">
+            View All Resumes
+        </a>
+
+    </div>
+
+</div>
 
 </body>
 </html>

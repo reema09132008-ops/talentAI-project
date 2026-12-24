@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for, flash, session
 from functools import wraps
+from werkzeug.security import check_password_hash
 from database import (
     get_db_connection,
     get_all_users,
@@ -33,6 +34,16 @@ app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "temporary-local-key")
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 app.config["UPLOAD_FOLDER"] = "uploads"
 
+def admin_required(function):
+    @wraps(function)
+    def wrapper(*args, **kwargs):
+
+        if not session.get("admin_authenticated"):
+            return redirect(url_for("admin_login"))
+
+        return function(*args, **kwargs)
+
+    return wrapper
 ALLOWED_EXTENSIONS = {"pdf", "docx", "txt"}
 
 os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
@@ -415,6 +426,37 @@ def admin_dashboard():
         total_resumes=total_resumes,
         total_analyses=total_resumes
     )    
+@app.route("/admin/login", methods=["GET", "POST"])
+def admin_login():
+
+    if session.get("admin_authenticated"):
+        return redirect(url_for("admin_dashboard"))
+
+    if request.method == "POST":
+
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+
+        admin_username = os.environ.get("ADMIN_USERNAME", "")
+        admin_password_hash = os.environ.get(
+            "ADMIN_PASSWORD_HASH", ""
+        )
+
+        if (
+            admin_username
+            and admin_password_hash
+            and username == admin_username
+            and check_password_hash(admin_password_hash, password)
+        ):
+            session.clear()
+            session["admin_authenticated"] = True
+            session["admin_username"] = username
+
+            return redirect(url_for("admin_dashboard"))
+
+        flash("Invalid admin username or password.", "error")
+
+    return render_template("admin_login.html")    
 @app.route("/admin/users")
 @admin_required
 def admin_users():
