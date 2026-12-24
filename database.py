@@ -204,3 +204,26 @@ def get_all_resumes():
     conn.close()
 
     return resumes
+def get_user_by_id(user_id):
+
+    conn = get_db_connection()
+
+    user = conn.execute(
+        """
+        SELECT id, name, email, role
+        FROM users
+        WHERE id = ?
+        """,
+        (user_id,)
+    ).fetchone()
+
+    conn.close()
+
+    return user
+
+
+def is_admin(user_id):
+
+    user = get_user_by_id(user_id)
+
+    return user is not None and user["role"] == "admin"    

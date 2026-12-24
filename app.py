@@ -1,8 +1,10 @@
 from flask import Flask, render_template, request, redirect, url_for, flash, session
+from functools import wraps
 from database import (
     get_db_connection,
     get_all_users,
-    get_all_resumes
+    get_all_resumes,
+    is_admin
 )
 from werkzeug.utils import secure_filename
 import os
@@ -41,6 +43,20 @@ def allowed_file(filename):
         "." in filename
         and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
     )
+# ADMIN ACCESS SECURITY
+def admin_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+
+        if "user_id" not in session:
+            return redirect(url_for("login"))
+
+        if not is_admin(session["user_id"]):
+            return "Access Denied: Admin Only", 403
+
+        return f(*args, **kwargs)
+
+    return decorated_function    
 
 # Create the database and tables
 init_db()
@@ -355,6 +371,7 @@ def upload_resume():
 
     return render_template("upload.html")
 @app.route("/admin")
+@admin_required
 def admin_dashboard():
 
     if "user_id" not in session:
@@ -379,6 +396,7 @@ def admin_dashboard():
         total_analyses=total_resumes
     )    
 @app.route("/admin/users")
+@admin_required
 def admin_users():
 
     if "user_id" not in session:
@@ -391,6 +409,7 @@ def admin_users():
         users=users
     )    
 @app.route("/admin/resumes")
+@admin_required
 def admin_resumes():
 
     if "user_id" not in session:
@@ -403,6 +422,7 @@ def admin_resumes():
         resumes=resumes
     )
 @app.route("/admin/resume/<int:resume_id>")
+@admin_required
 def admin_view_resume(resume_id):
 
     if "user_id" not in session:
